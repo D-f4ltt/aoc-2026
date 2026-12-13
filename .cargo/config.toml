@@ -1,3 +1,3 @@
-# `cargo day 01` runs src/bin/01.rs
+# `cargo day 01` runs src/bin/01/main.rs
 [alias]
 day = "run --quiet --release --bin"
