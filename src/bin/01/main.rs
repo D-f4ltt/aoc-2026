@@ -58,7 +58,17 @@ fn main() {
     id_vec_by_count.sort_by(|a, b| b.1.cmp(&a.1));
 
     // Multiply
-    let result = id_vec_by_count[0].0 * id_vec_by_count[1].0 * id_vec_by_count[2].0;
+    let highest = false;
+    let result;
+    if highest
+    {
+        result = id_vec_by_count[0].0 * id_vec_by_count[1].0 * id_vec_by_count[2].0;
+    }
+    else
+    {
+        let id_vec_len = id_vec_by_count.len() - 1;
+        result = id_vec_by_count[id_vec_len].0 * id_vec_by_count[id_vec_len - 1].0 * id_vec_by_count[id_vec_len - 2].0;
+    }
 
     println!("Result: {}", result);
 
