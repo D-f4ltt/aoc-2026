@@ -40,54 +40,46 @@ impl Track
     {
         return self.waypoints[self.current_position];
     }
-
-    fn reset(&mut self)
-    {
-        self.current_position = 0;
-    }
 }
 
-fn main()
+fn part1(input : &str) -> u32
 {
-    // Common
-    let file = fs::read_to_string("/home/manel/aoc-2026/src/bin/02/input.txt");
-
-    if file.is_err()
-    {
-        print!("Invalid input file. Error: {}", file.unwrap_err());
-        return;
-    }
-
-    let program = file.unwrap();
-
-    // Part 01
     let mut track = Track::new();
     let mut total_steps : u32 = 0;
 
-    for waypoint in program.chars()
+    for waypoint in input.trim().chars()
     {
         total_steps += track.move_to(waypoint);
     }
 
-    println!("Total steps: {}", total_steps);
+    return total_steps;
+}
 
-    // Part 02
+fn part2(input : &str) -> u32
+{
     let mut rearranged_program = String::new();
-    
+
     for waypoint in "rvbgyo".chars()
     {
-        let count = program.matches(waypoint).count();
+        let count = input.matches(waypoint).count();
         let waypoint_str : String = waypoint.to_string().repeat(count);
         rearranged_program.push_str(&waypoint_str);
     }
 
-    track.reset();
-    total_steps = 0;
+    return part1(&rearranged_program);
+}
 
-    for waypoint in rearranged_program.chars()
+fn main()
+{
+    let input = fs::read_to_string("calendar/02/input.txt").expect("can't read calendar/02/input.txt");
+
+    if aoc::wants_part(1)
     {
-        total_steps += track.move_to(waypoint);
+        aoc::answer(1, part1(&input));
     }
 
-    println!("Total steps rearranged: {}", total_steps);
+    if aoc::wants_part(2)
+    {
+        aoc::answer(2, part2(&input));
+    }
 }

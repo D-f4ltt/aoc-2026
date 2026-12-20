@@ -9,3 +9,62 @@ publish = false
 # Crash on integer overflow instead of silently giving a wrong answer.
 [profile.release]
 overflow-checks = true
+
+# Helpers the days use, as `aoc::...`
+[lib]
+name = "aoc"
+path = "util/lib.rs"
+
+# `cargo aoc update 2` and `cargo aoc submit 2 1`
+[[bin]]
+name = "util"
+path = "util/main.rs"
+
+# One program per day: `cargo day 01` runs calendar/01/main.rs
+[[bin]]
+name = "01"
+path = "calendar/01/main.rs"
+
+[[bin]]
+name = "02"
+path = "calendar/02/main.rs"
+
+[[bin]]
+name = "03"
+path = "calendar/03/main.rs"
+
+[[bin]]
+name = "04"
+path = "calendar/04/main.rs"
+
+[[bin]]
+name = "05"
+path = "calendar/05/main.rs"
+
+[[bin]]
+name = "06"
+path = "calendar/06/main.rs"
+
+[[bin]]
+name = "07"
+path = "calendar/07/main.rs"
+
+[[bin]]
+name = "08"
+path = "calendar/08/main.rs"
+
+[[bin]]
+name = "09"
+path = "calendar/09/main.rs"
+
+[[bin]]
+name = "10"
+path = "calendar/10/main.rs"
+
+[[bin]]
+name = "11"
+path = "calendar/11/main.rs"
+
+[[bin]]
+name = "12"
+path = "calendar/12/main.rs"

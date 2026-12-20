@@ -1,3 +1,6 @@
-# `cargo day 01` runs src/bin/01/main.rs
 [alias]
+# cargo day 01            runs calendar/01/main.rs (add 1 or 2 to run only that part)
 day = "run --quiet --release --bin"
+# cargo aoc update 2      downloads the puzzle and your input
+# cargo aoc submit 2 1    runs day 2 part 1 and sends the answer
+aoc = "run --quiet --release --bin util --"

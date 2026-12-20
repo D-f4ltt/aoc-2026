@@ -1,5 +1,3 @@
-/target
-# Advent of Code asks people not to share their puzzle inputs.
-/src/bin/*/input.txt
-# adventofcode.com session cookie (secret), in case one is ever saved here
-/.aoc-session
+target
+.aoc-session
+.vscode
